@@ -1,0 +1,6 @@
+# Enough to reproduce every number and figure of the paper from data/ (scripts/analysis/)
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+# position probe (scripts/probe/probe.py)
+scikit-learn>=1.3

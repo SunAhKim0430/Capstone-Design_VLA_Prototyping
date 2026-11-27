@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+models/
+runs/
+checkpoints/
+third_party/
+data/libero/
+*.pt
+*.npz
