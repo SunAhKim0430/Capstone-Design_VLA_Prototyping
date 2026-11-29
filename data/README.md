@@ -1,7 +1,8 @@
 # Per-episode records
 
 Every number in the paper is computed from these files by `scripts/analysis/paper_tables.py`.
-They can be rebuilt from rollout logs with `scripts/tracking/compute_tau.py`.
+They are rebuilt exactly from the released rollout logs
+(HuggingFace dataset `Kong27/KSC2026_VLA_position_tracking_rollouts`) with `scripts/tracking/compute_tau.py`.
 
 **Policies.** `<condition>_s<seed>` with condition ∈ {`frozen`, `first7`, `middle7`, `last7`, `all_r2`, `all_r16`}
 and training seed ∈ {42, 43, 44} (18 policies; checkpoints on HuggingFace, see the main README).
@@ -17,7 +18,11 @@ Layer numbers follow the paper (1-28, input to output). **Tasks** are LIBERO tas
 | `distractor_shift.csv` | 1,800 | nearest non-target object moved by 6 / 10 cm, target fixed (Table 1) | `policy, d_cm, task_id, trial, success, tau_distractor` |
 | `twin_bowl_shift.csv` | 270 | LIBERO-Spatial, the non-instructed black bowl moved by 6 cm (seed-42 policies, Table 1) | `policy, d_cm, task_id, trial, success, tau_twin, first_lifted` |
 | `position_probe.csv` | 133 | held-out R² of the linear probe of the object shift per language-model layer (Figure 1a) | `model, layer, r2` |
-| `lora_off.json` | 6 | `all_r16` seed 42 with LoRA switched off in layers 21-28 or 1-20 at inference (Section 4.4) | see file |
+| `lora_off_standard.csv` | 600 | Section 4.4: standard Object evaluation of `all_r16_s42`, its replicate run, and both with LoRA switched off in layers 21-28 or 1-20 | as `standard_eval.csv`; policy `..._lora_off_<layers>` |
+| `lora_off_shift.csv` | 900 | Section 4.4: target shift (Object, 3 / 6 / 10 cm) of the same six variants | as `object_shift.csv` |
+| `lora_off.json` | 6 | Section 4.4: probe R² (layer 28) of the six variants, with their success and τ summary | see file |
+| `shift_discarded.csv` | 732 | footnote 1: initial states discarded because no shift direction was valid, with the rejection reasons | `policy, kind, suite, d_cm, task_id, trial, reasons` |
+| `demo_target_positions.csv` | 2,000 | Section 3.3: target-object position (step 10) in every LIBERO training demonstration | `suite, task_id, demo, target, x_m, y_m` |
 
 Column notes
 - `shift_cm`: settled displacement of the moved object (can differ slightly from `d_cm` when the object slid while settling).

@@ -33,7 +33,8 @@ longer singles out the target (margin m = 2 cm, horizontal body centres):
 | 3, 5, 4, 7, 9 | on the cookie box / on the ramekin / in the top drawer / on the stove / on the cabinet | the target touches that body |
 
 Tasks 3 and 5 have no valid shifted scenes (their support is a movable object, which the contact rule of
-Section 1 excludes), and task 4 has none at 10 cm. Usable initial states per policy: 40 / 40 / 30 at 3 / 6 / 10 cm.
+Section 1 excludes), and task 4 has none at 10 cm. Usable initial states per policy: 40 / 40 / 31 at 3 / 6 / 10 cm
+(counted from the rollouts in results/exclusions.md).
 
 ## 3. Position-tracking ratio
 

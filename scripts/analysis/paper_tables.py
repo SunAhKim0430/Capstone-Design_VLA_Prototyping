@@ -118,7 +118,9 @@ DIS = read("distractor_shift.csv")
 TWIN = read("twin_bowl_shift.csv")
 NOISE = read("noise_baseline.csv")
 PROBE = read("position_probe.csv")
-LORA_OFF = json.loads((DATA / "lora_off.json").read_text())
+LORA_OFF = json.loads((DATA / "lora_off.json").read_text())   # probe R^2 per variant (per-episode rollouts: lora_off_*.csv)
+OFF_STD = read("lora_off_standard.csv")
+OFF_SHIFT = read("lora_off_shift.csv")
 
 tau_of = lambda r: num(r["along_cm"]) / num(r["shift_cm"]) if r["along_cm"] != "" else None
 rows_of = lambda rows, p, **kw: [r for r in rows if r["policy"] == p and all(int(r[k]) in v for k, v in kw.items())]
@@ -236,12 +238,21 @@ r2 = collections.defaultdict(dict)
 for r in PROBE:
     r2[r["model"]][int(r["layer"])] = float(r["r2"])
 N["probe_r2_layer28"] = {c: float(np.mean([r2[p][28] for p in POL[c] if p in r2])) for c in PAPER_ORDER}
-N["lora_off"] = LORA_OFF
+N["lora_off"] = []
+for v in LORA_OFF:
+    p = v["policy"] + ("" if v["lora_off_layers"] == "none" else f"_lora_off_{v['lora_off_layers']}")
+    sr0 = 100 * np.mean([int(r["success"]) for r in OFF_STD if r["policy"] == p])
+    taus = [t for r in OFF_SHIFT if r["policy"] == p and (t := tau_of(r)) is not None]
+    sr_d = {cm: 100 * np.mean([int(r["success"]) for r in OFF_SHIFT if r["policy"] == p and int(r["d_cm"]) == cm]) for cm in DISTS}
+    N["lora_off"].append(dict(variant=p, lora_off_layers=v["lora_off_layers"], object_success_0cm=float(sr0),
+                              shift_success={cm: float(x) for cm, x in sr_d.items()}, tau_median=float(np.median(taus)),
+                              n_tau=len(taus), probe_r2_layer28=v["probe_r2_layer28"]))
 L += ["", "## Section 4.4. Probe R2 at layer 28 (seed mean) and LoRA switched off at inference", "",
       "| Condition | R2 layer 28 |", "|---|---|"] + [f"| {LABEL[c]} | {N['probe_r2_layer28'][c]:.2f} |" for c in PAPER_ORDER]
-L += ["", "| Policy | LoRA off (paper layers) | Object success 0 cm | tau | R2 layer 28 |", "|---|---|---|---|---|"]
-for v in LORA_OFF:
-    L.append(f"| {v['policy']} | {v['lora_off_layers']} | {v['object_success_0cm']:.0f} | {v['tau_median']:.2f} | {v['probe_r2_layer28']:.2f} |")
+L += ["", "| Policy | LoRA off (paper layers) | Object success 0 cm | success 3 / 6 / 10 cm | tau | R2 layer 28 |", "|---|---|---|---|---|---|"]
+for v in N["lora_off"]:
+    L.append(f"| {v['variant'].split('_lora_off')[0]} | {v['lora_off_layers']} | {v['object_success_0cm']:.0f} | "
+             + " / ".join(f"{v['shift_success'][cm]:.0f}" for cm in DISTS) + f" | {v['tau_median']:.2f} | {v['probe_r2_layer28']:.2f} |")
 L += ["", "Switching off layers 1-20 collapses the policy (0% success), so its tau is not interpreted. "
       "`all_r16_s42_replicate` is a separate training run with the same configuration and seed."]
 

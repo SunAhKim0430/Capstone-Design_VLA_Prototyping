@@ -45,15 +45,16 @@ deployment/          policy server (upstream)
 examples/            upstream LIBERO client and model interface
 scripts/
   env.sh             paths (models, data, LIBERO) used by every script
-  download_assets.sh base models, VLA-JEPA pretrain checkpoint, LIBERO data, released policies
+  download_assets.sh base models, VLA-JEPA pretrain checkpoint, LIBERO data, released policies and rollouts
   train.sh           train one policy
   eval/              logging LIBERO client (eval_rollout.py) and run_eval.sh (server + client)
-  tracking/          target / distractor / same-shape-bowl shifts, spatial-relation rule, compute_tau.py
+  tracking/          target / distractor / same-shape-bowl shifts, spatial-relation rule, compute_tau.py,
+                     demonstration target positions
   probe/             position probe: render shifted scenes, extract features, ridge probe
-  analysis/          paper_tables.py (all numbers of the paper), make_fig1.py
+  analysis/          paper_tables.py (all numbers of the paper), make_fig1.py, exclusions.py, demo_placement.py
 protocols/           experimental rules, fixed before the rollouts
 data/                per-episode records behind every number (see data/README.md)
-results/             reproduced tables and Figure 1; supplementary/ (training cost)
+results/             reproduced tables, Figure 1, exclusions; supplementary/ (demonstration placement, training cost)
 ```
 
 ## Reproduce the paper's numbers (CPU, about one minute)
@@ -62,15 +63,21 @@ results/             reproduced tables and Figure 1; supplementary/ (training co
 pip install -r requirements-analysis.txt
 python scripts/analysis/paper_tables.py   # Tables 1-3, Sections 4.2-4.4 -> results/paper_tables.md, paper_numbers.json
 python scripts/analysis/make_fig1.py      # Figure 1 -> results/figures/fig1.{pdf,png}  (--lang en for English labels)
+python scripts/analysis/exclusions.py     # footnote 1: discarded scenes and episodes without a gripper close
+python scripts/analysis/demo_placement.py # Section 3.3: target placement variation in the demonstrations
 ```
 
 | Paper | Output | Data |
 |---|---|---|
+| Section 3.3 (why Object) | `supplementary/demo_placement.md` | `demo_target_positions.csv` |
+| Footnote 1 (exclusions) | `exclusions.md` | `shift_discarded.csv`, shift CSVs |
 | Table 1 (controls) | `paper_tables.md` § Table 1 | `object_shift.csv`, `noise_baseline.csv`, `distractor_shift.csv`, `twin_bowl_shift.csv` |
 | Table 2 (success, τ) | § Table 2 | `standard_eval.csv`, `object_shift.csv`, `spatial_shift.csv` |
 | Section 4.2 (differences) | § Section 4.2 | `object_shift.csv`, `spatial_shift.csv` |
 | Table 3, Section 4.3 | § Table 3, § Section 4.3 | `object_shift.csv`, `standard_eval.csv` |
-| Figure 1, Section 4.4 | `figures/fig1.*`, § Section 4.4 | `position_probe.csv`, `lora_off.json` |
+| Figure 1, Section 4.4 | `figures/fig1.*`, § Section 4.4 | `position_probe.csv`, `lora_off_standard.csv`, `lora_off_shift.csv`, `lora_off.json` |
+
+The rollout CSVs are derived from the released rollout logs (below) and are rebuilt from them exactly.
 
 ## Checkpoints
 
@@ -79,6 +86,22 @@ policy (`first7_s42/`, …) with `config.yaml`, `dataset_statistics.json` and `f
 The checkpoints are *slim*: they store only the tensors that differ from the public VLA-JEPA pretrain checkpoint
 (action generator and LoRA, about 310 MB each) and are expanded at load time with `${VLA_JEPA_PRETRAIN}`;
 base-model paths are taken from `${MODELS_DIR}` (both set in `scripts/env.sh`).
+`all_r16_s42_replicate/` is a second, separate training run of `all_r16` with the same configuration and seed, used only
+for the LoRA switch-off check of Section 4.4.
+
+## Rollout logs
+
+All 17,018 simulator episodes behind the paper are on HuggingFace: **[`Kong27/KSC2026_VLA_position_tracking_rollouts`](https://huggingface.co/datasets/Kong27/KSC2026_VLA_position_tracking_rollouts)**
+(5 GB; per step end-effector pose, gripper, actions, object poses and full MuJoCo state, plus a video per episode).
+They rebuild every per-episode CSV in `data/`:
+
+```bash
+hf download Kong27/KSC2026_VLA_position_tracking_rollouts --repo-type dataset --local-dir rollouts
+python -m scripts.tracking.compute_tau --runs rollouts --out data_rebuilt   # identical to the CSVs in data/
+```
+
+`position_probe.csv` comes from the probe pipeline (`scripts/probe/`) and `demo_target_positions.csv` from the LIBERO
+demonstrations (`scripts/tracking/extract_demo_states.py`, `demo_target_positions.py`).
 
 ## Full pipeline
 

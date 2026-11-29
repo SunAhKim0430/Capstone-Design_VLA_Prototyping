@@ -12,6 +12,8 @@ For a shifted episode and the standard episode with the same task and initial st
     along = (g_shift - g_0) . u,  perp = component orthogonal to u,  u = settled displacement direction of the moved object
     tau   = along / |settled displacement|          (Eq. 1 of the paper)
 Pairs in which either run never closes the gripper are excluded from tau (their success is still recorded).
+Initial states without a valid shift (discarded.jsonl, see protocols/README.md) are listed in shift_discarded.csv.
+Section 4.4 variants (`*_replicate*`, `*_lora_off_*`, together with all_r16_s42) are written to lora_off_standard/shift.csv.
 
     python -m scripts.tracking.compute_tau --runs runs/eval --out data
 """
@@ -78,7 +80,8 @@ def main():
     args = ap.parse_args()
     runs, out = pathlib.Path(args.runs), pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    rows = {k: [] for k in ("standard_eval", "object_shift", "spatial_shift", "distractor_shift", "twin_bowl_shift", "noise_baseline")}
+    rows = {k: [] for k in ("standard_eval", "object_shift", "spatial_shift", "distractor_shift", "twin_bowl_shift", "noise_baseline",
+                            "shift_discarded")}
     for pol_dir in sorted(p for p in runs.iterdir() if p.is_dir()):
         pol = pol_dir.name
         for suite, short in SUITE.items():
@@ -96,6 +99,14 @@ def main():
         base_s = baseline(pol_dir, "libero_spatial")
         for r, d, o in shifted(pol_dir, "twin6", "libero_spatial", base_s):
             rows["twin_bowl_shift"].append([pol, 6, o["task_id"], o["trial"], o["success"], o["tau"], first_lifted(d, r)])
+        # initial states discarded because no shift direction was valid; reasons = rejection reasons of the tried directions
+        for exp in ("shift3", "shift6", "shift10", "distractor6", "distractor10", "twin6"):
+            for suite in ("libero_object", "libero_spatial"):
+                for r in jl(pol_dir / exp / suite / "discarded.jsonl"):
+                    tried = r["shift"].get("tried", [])
+                    reasons = sorted({t.get("reason") or "?" for t in tried}) or ["no_candidate"]
+                    rows["shift_discarded"].append([pol, exp.rstrip("0123456789"), SUITE[suite], int(round(r["shift_cm"])), r["task_id"],
+                                                    r["trial"], "|".join(reasons)])
         # noise baseline: displacement of the first close between repeated standard runs, projected on the direction and
         # distance of the target-shift episode with the same initial state
         for rep in (1, 2, 3):
@@ -117,7 +128,18 @@ def main():
                   spatial_shift=["policy", "d_cm", "task_id", "trial", "success", "shift_cm", "along_cm", "perp_cm"],
                   distractor_shift=["policy", "d_cm", "task_id", "trial", "success", "tau_distractor"],
                   twin_bowl_shift=["policy", "d_cm", "task_id", "trial", "success", "tau_twin", "first_lifted"],
-                  noise_baseline=["policy", "d_cm", "task_id", "trial", "repeat", "tau_noise"])
+                  noise_baseline=["policy", "d_cm", "task_id", "trial", "repeat", "tau_noise"],
+                  shift_discarded=["policy", "kind", "suite", "d_cm", "task_id", "trial", "reasons"])
+    # Section 4.4: all_r16_s42, its replicate run and their LoRA switch-off variants go to lora_off_*.csv
+    extra = lambda pol: "_lora_off" in pol or "_replicate" in pol
+    off = lambda pol: extra(pol) or pol == "all_r16_s42"
+    header.update(lora_off_standard=header["standard_eval"], lora_off_shift=header["object_shift"])
+    rows["lora_off_standard"] = [r for r in rows["standard_eval"] if off(r[0]) and r[1] == "object"]
+    rows["lora_off_shift"] = [r for r in rows["object_shift"] if off(r[0])]
+    if not any(extra(r[0]) for r in rows["standard_eval"]):
+        rows["lora_off_standard"], rows["lora_off_shift"] = [], []
+    for k in ("standard_eval", "object_shift", "spatial_shift", "distractor_shift", "twin_bowl_shift", "noise_baseline", "shift_discarded"):
+        rows[k] = [r for r in rows[k] if not extra(r[0])]
     for k, v in rows.items():
         if v:
             with open(out / f"{k}.csv", "w", newline="") as f:

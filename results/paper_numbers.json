@@ -408,7 +408,7 @@
  },
  "lora_off": [
   {
-   "policy": "all_r16_s42",
+   "variant": "all_r16_s42",
    "lora_off_layers": "none",
    "object_success_0cm": 89.0,
    "shift_success": {
@@ -416,35 +416,25 @@
     "6": 64.0,
     "10": 48.0
    },
-   "tau_median": 0.6494,
-   "tau_ci95": [
-    0.5851,
-    0.7264
-   ],
+   "tau_median": 0.6494490283098981,
    "n_tau": 150,
-   "probe_r2_layer28": 0.7762,
-   "collapsed": null
+   "probe_r2_layer28": 0.7762
   },
   {
-   "policy": "all_r16_s42",
+   "variant": "all_r16_s42_lora_off_21-28",
    "lora_off_layers": "21-28",
    "object_success_0cm": 61.0,
    "shift_success": {
     "3": 54.0,
     "6": 42.0,
-    "10": 28.0
+    "10": 28.000000000000004
    },
-   "tau_median": 0.6403,
-   "tau_ci95": [
-    0.546,
-    0.7257
-   ],
+   "tau_median": 0.6403183975569433,
    "n_tau": 150,
-   "probe_r2_layer28": 0.7891,
-   "collapsed": false
+   "probe_r2_layer28": 0.7891
   },
   {
-   "policy": "all_r16_s42",
+   "variant": "all_r16_s42_lora_off_1-20",
    "lora_off_layers": "1-20",
    "object_success_0cm": 0.0,
    "shift_success": {
@@ -452,17 +442,12 @@
     "6": 0.0,
     "10": 0.0
    },
-   "tau_median": -0.0627,
-   "tau_ci95": [
-    -0.2865,
-    0.13
-   ],
+   "tau_median": -0.06266552248184022,
    "n_tau": 147,
-   "probe_r2_layer28": 0.6314,
-   "collapsed": true
+   "probe_r2_layer28": 0.6314
   },
   {
-   "policy": "all_r16_s42_replicate",
+   "variant": "all_r16_s42_replicate",
    "lora_off_layers": "none",
    "object_success_0cm": 86.0,
    "shift_success": {
@@ -470,17 +455,12 @@
     "6": 70.0,
     "10": 42.0
    },
-   "tau_median": 0.6839,
-   "tau_ci95": [
-    0.4974,
-    0.817
-   ],
+   "tau_median": 0.6838660544055608,
    "n_tau": 150,
-   "probe_r2_layer28": 0.7741,
-   "collapsed": null
+   "probe_r2_layer28": 0.7741
   },
   {
-   "policy": "all_r16_s42_replicate",
+   "variant": "all_r16_s42_replicate_lora_off_21-28",
    "lora_off_layers": "21-28",
    "object_success_0cm": 66.0,
    "shift_success": {
@@ -488,17 +468,12 @@
     "6": 52.0,
     "10": 36.0
    },
-   "tau_median": 0.6967,
-   "tau_ci95": [
-    0.5014,
-    0.8759
-   ],
+   "tau_median": 0.6966947822206333,
    "n_tau": 150,
-   "probe_r2_layer28": 0.7774,
-   "collapsed": false
+   "probe_r2_layer28": 0.7774
   },
   {
-   "policy": "all_r16_s42_replicate",
+   "variant": "all_r16_s42_replicate_lora_off_1-20",
    "lora_off_layers": "1-20",
    "object_success_0cm": 0.0,
    "shift_success": {
@@ -506,14 +481,9 @@
     "6": 0.0,
     "10": 0.0
    },
-   "tau_median": 0.1428,
-   "tau_ci95": [
-    -0.1158,
-    0.6755
-   ],
+   "tau_median": 0.14276179581922416,
    "n_tau": 150,
-   "probe_r2_layer28": 0.6158,
-   "collapsed": true
+   "probe_r2_layer28": 0.6158
   }
  ]
 }

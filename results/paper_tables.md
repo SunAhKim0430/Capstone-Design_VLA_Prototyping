@@ -63,13 +63,13 @@ tau_noise and tau_twin: seed-42 policy of each condition; tau_target - tau_dis: 
 | All layers r2 | 0.76 |
 | All layers r16 | 0.78 |
 
-| Policy | LoRA off (paper layers) | Object success 0 cm | tau | R2 layer 28 |
-|---|---|---|---|---|
-| all_r16_s42 | none | 89 | 0.65 | 0.78 |
-| all_r16_s42 | 21-28 | 61 | 0.64 | 0.79 |
-| all_r16_s42 | 1-20 | 0 | -0.06 | 0.63 |
-| all_r16_s42_replicate | none | 86 | 0.68 | 0.77 |
-| all_r16_s42_replicate | 21-28 | 66 | 0.70 | 0.78 |
-| all_r16_s42_replicate | 1-20 | 0 | 0.14 | 0.62 |
+| Policy | LoRA off (paper layers) | Object success 0 cm | success 3 / 6 / 10 cm | tau | R2 layer 28 |
+|---|---|---|---|---|---|
+| all_r16_s42 | none | 89 | 80 / 64 / 48 | 0.65 | 0.78 |
+| all_r16_s42 | 21-28 | 61 | 54 / 42 / 28 | 0.64 | 0.79 |
+| all_r16_s42 | 1-20 | 0 | 0 / 0 / 0 | -0.06 | 0.63 |
+| all_r16_s42_replicate | none | 86 | 76 / 70 / 42 | 0.68 | 0.77 |
+| all_r16_s42_replicate | 21-28 | 66 | 62 / 52 / 36 | 0.70 | 0.78 |
+| all_r16_s42_replicate | 1-20 | 0 | 0 / 0 / 0 | 0.14 | 0.62 |
 
 Switching off layers 1-20 collapses the policy (0% success), so its tau is not interpreted. `all_r16_s42_replicate` is a separate training run with the same configuration and seed.

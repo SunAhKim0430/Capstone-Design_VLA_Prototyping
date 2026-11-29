@@ -1,6 +1,6 @@
 #!/bin/bash
 # Download the public assets used by training and evaluation (needs the `hf` CLI: pip install -U huggingface_hub).
-#   bash scripts/download_assets.sh [models] [data] [policies]
+#   bash scripts/download_assets.sh [models] [data] [policies] [rollouts]
 set -eo pipefail
 source scripts/env.sh
 items=${*:-models data}
@@ -19,6 +19,8 @@ for item in ${items}; do
             done ;;
         policies)  # the 18 fine-tuned policies of the paper
             hf download ${HF_POLICY_REPO:-Kong27/KSC2026_VLA_position_tracking} --local-dir ${REPO_ROOT}/checkpoints ;;
+        rollouts)  # all rollout logs of the paper (5 GB)
+            hf download Kong27/KSC2026_VLA_position_tracking_rollouts --repo-type dataset --local-dir ${REPO_ROOT}/rollouts ;;
         *) echo "unknown item ${item}"; exit 1 ;;
     esac
 done
