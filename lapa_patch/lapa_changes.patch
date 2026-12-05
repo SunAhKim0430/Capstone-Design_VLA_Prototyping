@@ -11,17 +11,3 @@ index ca3d36d..1cc21c3 100644
              A.RandomBrightnessContrast(brightness_limit=0.2, contrast_limit=0.2),
              A.HueSaturationValue(hue_shift_limit=5, sat_shift_limit=20, val_shift_limit=20),
          ])
-diff --git a/scripts/finetune_simpler.sh b/scripts/finetune_simpler.sh
-index 6c9140d..0b7398b 100755
---- a/scripts/finetune_simpler.sh
-+++ b/scripts/finetune_simpler.sh
-@@ -60,7 +60,4 @@ python3 -u -m latent_pretraining.train \
-     --logger.experiment_id="$experiment_id" \
-     --logger.experiment_note="$experiment_note" \
-     --logger.output_dir="$output_dir" \
--    --logger.wandb_dir="$HOME/experiment_output/$project_id"
--
--
--
-+    --logger.wandb_dir="$HOME/experiment_output/$project_id"
-\ No newline at end of file
