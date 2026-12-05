@@ -31,7 +31,7 @@ LAPA-7B-openx (latent-action pretrained, public)
 
 ## Main results
 
-Mean ± standard deviation over training seeds 1, 2, 4, 5 (%).
+Mean ± standard deviation over training seeds 1, 2, 4, 5 (%). Training seed 1 denotes the first run of each condition, which used the scripts' default `--seed=42`; seeds 2–5 were set with `SEED=2` … `SEED=5`.
 
 | Task | E0 success | E0 grasp | E0 moved | E1 (object) success | E1 grasp | E1 moved | E2 (hand) success | E2 grasp | E2 moved |
 |---|---|---|---|---|---|---|---|---|---|
