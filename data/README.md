@@ -35,3 +35,25 @@ These files are derived from the HOT3D dataset (Meta). Under the
 annotations are licensed under CC BY-SA and hand annotations under CC BY-NC-SA. Accordingly, the object-centric
 files are shared under CC BY-SA 4.0 and the hand-centric files under CC BY-NC-SA 4.0 (non-commercial use only),
 with attribution to "HOT3D dataset, Meta Reality Labs Research".
+
+## SIMPLER evaluation results
+
+`simpler_episodes.csv`: one row per evaluation episode, **12,768 rows** = 19 policies × 4 tasks × 24 initial
+configurations × 7 evaluation seeds. Produced by `scripts/eval/make_episode_csv.py` (evaluation code in `scripts/eval/`).
+
+| Column | Meaning |
+|---|---|
+| `model` | `E0` (robot data only), `E1` (object-centric Stage A), `E2` (hand-centric Stage A), `E1-L` / `E2-L` (approach-extended segments, Section 4.5), `E1-C` / `E2-C` (common bins, Section 4.5) |
+| `train_seed` | 1–5 for E0/E1/E2 (1 = first run with the scripts' default `--seed=42`, 2–5 = `SEED=2…5`); 1 for the L and C runs |
+| `task` | `StackGreenCube`, `PutCarrot`, `PutSpoon`, `PutEggplant`; `env_name` gives the SIMPLER environment |
+| `eval_seed` | 1234–1240 (policy sampling seed; reset per initial configuration) |
+| `episode` | index of SIMPLER's predefined initial configuration, 0–23 (same configuration across models) |
+| `success` | 1 if the evaluator judged the episode successful |
+| `grasp` | 1 if both fingers held the object for ≥ 5 consecutive steps |
+| `moved` | for grasped episodes: 1 if the object is on the target at the end of the episode; empty if `grasp` = 0 (the column mean is the moved rate among grasped episodes) |
+| `failure_type` | `success`; `no_grasp` (no grasp, object not displaced); `pushed` (no grasp, object displaced > 3 cm); `grasped_not_placed` (grasped, not on the target at the end) |
+| `steps` | episode length (stops at the first success; 60, eggplant 120, if not successful) |
+| `lapa_grasp`, `lapa_moved` | LAPA's original flags for reference: any two-finger contact; object > 3 cm from its start at the last step (pushes included) |
+
+Training seed 3 of E2 is excluded from the main results (see the main README); its rows, and those of seed 3 of E0 and
+E1, are kept here.

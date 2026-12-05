@@ -76,7 +76,8 @@ preprocess/
   apply_instructions.py       write per-clip instructions from a CSV into the label .json files
 lapa_patch/
   lapa_changes.patch          our change to LAPA (see below)
-data/                         HOT3D-derived labels and instructions (see data/README.md)
+scripts/eval/                 SIMPLER evaluation: LAPA/SimplerEnv commit, patches, runner, CSV builder (see scripts/eval/README.md)
+data/                         HOT3D-derived labels and instructions; simpler_episodes.csv = per-episode evaluation results (see data/README.md)
 ```
 
 To be added by co-authors: HOT3D label extraction code, the 340-clip instruction file and the approach-extended
