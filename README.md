@@ -44,6 +44,23 @@ Mean ± standard deviation over training seeds 1, 2, 4, 5 (%).
 - Neither label gives a consistent advantage: E2 − E1 ranges from −3.0 to +9.8 %p across training seeds.
 - Both human-data conditions are below the robot-only baseline E0 (−4.3 %p and −3.0 %p) and increase seed variance.
 
+### Section 4.5: segment and discretisation checks (training seed 1)
+
+| Experiment | What changes in Stage A | E1 (object) | E2 (hand) |
+|---|---|---|---|
+| **L** (approach-extended segments) | front margin of each segment extended from 2 to 10 steps where the clip allows it (128 of 340 clips, +764 steps, 6,807 in total) | 46.6 | 54.9 |
+| **C** (common bins) | H and O changes pooled per dimension (12,086 values) to set one set of 244 quantile bins used by both labels | 55.4 | 54.7 |
+
+Average success rate (%), one training seed each. Stage B and evaluation are unchanged.
+
+- **L.** Segments start when the object starts moving, so hand-centric labels may miss the approach. In 67% of clips the
+  wrist is already within the nearest range (minimum distance + 5 cm) at the first step, approach steps make up 7% of a
+  segment on average, and 212 clips (62%) cannot be extended because the object moves from the start of the clip.
+  In the added steps the wrist moves (about 64 mm) while the object stays still (about 0.2 mm). The E2 − E1 gap
+  (+8.3 %p) lies within the seed-to-seed range of the main experiment (−3.0 to +9.8 %p).
+- **C.** Separates the effect of the representation from that of per-dataset discretisation. With common bins the two
+  labels differ by 0.7 %p, below the seed standard deviation of the main experiment (E1 6.5 %p, E2 2.7 %p).
+
 **Excluded seed.** Training seed 3 of the hand-centric condition showed an abnormal Stage A run (final token accuracy
 about 0.82 versus about 0.91 for the other seeds). For a fair comparison seed 3 is excluded from **all** conditions.
 
@@ -62,9 +79,8 @@ lapa_patch/
 data/                         HOT3D-derived labels and instructions (see data/README.md)
 ```
 
-To be added by co-authors: HOT3D label extraction code and the 340-clip instruction file (C. Lee);
-SIMPLER evaluation code and per-episode results (T. Song); data for Section 4.5 (approach-extended segments,
-common bins).
+To be added by co-authors: HOT3D label extraction code, the 340-clip instruction file and the approach-extended
+(L) labels (C. Lee); SIMPLER evaluation code and per-episode results (T. Song).
 
 ## Experiment names
 
@@ -75,6 +91,9 @@ Logs and checkpoints use the server names below.
 | `e0` | – | E0 (baseline) |
 | `e2_340` | `hot3d340_O.jsonl` | E1 (object-centric) |
 | `e3_340` | `hot3d340_Hnogrip.jsonl` | E2 (hand-centric) |
+| `e2-cb` | `hot3d340_O_cb.jsonl` | E1-C (object, common bins) |
+| `e3-cb` | `hot3d340_Hnogrip_cb.jsonl` | E2-C (hand, common bins) |
+| `e2-L`, `e3-L` | approach-extended O / H labels | E1-L, E2-L |
 
 ## Usage
 
@@ -107,7 +126,8 @@ CUDA_VISIBLE_DEVICES=0,1 SEED=1 EXP=e3_340_s1 INIT=<path under LAPA/ to the Stag
 CUDA_VISIBLE_DEVICES=0,1 SEED=1 bash scripts/e0.sh
 ```
 
-`DATA=hot3d340_O.jsonl` gives the object-centric condition. Variables: `SEED` (default 42), `STEPS` (500),
+`DATA=hot3d340_O.jsonl` gives the object-centric condition; `DATA=hot3d340_O_cb.jsonl` / `hot3d340_Hnogrip_cb.jsonl`
+give the common-bin experiment (C). Variables: `SEED` (default 42), `STEPS` (500),
 `N_ACT` (6, Stage A), `N_GPU` (2).
 
 **4. Rebuild the training files** from the continuous labels (optional):
@@ -119,8 +139,24 @@ python preprocess/finetune_preprocess_6d.py --input_path data/hot3d340_O.json \
 
 ## Checkpoints
 
-The fine-tuned 7B checkpoints are not included because of their size. All results can be reproduced with the
-scripts above; please contact the authors if you need a checkpoint.
+All fine-tuned policies (Stage B, 500 steps) and the failure videos are collected on HuggingFace:
+**[KSC2026: Hand- vs Object-Centric Action Labels](https://huggingface.co/collections/najungyeon/ksc2026-hand-vs-object-centric-action-labels)**.
+
+| Paper | Training seeds | HuggingFace |
+|---|---|---|
+| E0 (baseline) | 1, 2, 4, 5 (+3) | [`capstone-vlavla2/E0-baseline`](https://huggingface.co/capstone-vlavla2/E0-baseline) |
+| E1 (object-centric) | 1 | [`capstone-vlavla/E1-E2-seed1`](https://huggingface.co/capstone-vlavla/E1-E2-seed1) (`e2_340/`) |
+| | 2 | [`capstone-vlavla/E1-object-seed2`](https://huggingface.co/capstone-vlavla/E1-object-seed2) |
+| | 4, 5 | [`capstone-vlavla2/E1-object-seed4`](https://huggingface.co/capstone-vlavla2/E1-object-seed4), [`capstone-vlavla2/E1-object-seed5`](https://huggingface.co/capstone-vlavla2/E1-object-seed5) |
+| E2 (hand-centric) | 1 | [`capstone-vlavla/E1-E2-seed1`](https://huggingface.co/capstone-vlavla/E1-E2-seed1) (`e3_340/`) |
+| | 2 | [`capstone-vlavla/E2-hand-seed2`](https://huggingface.co/capstone-vlavla/E2-hand-seed2) |
+| | 4, 5 | [`capstone-vlavla2/E2-hand-seed4`](https://huggingface.co/capstone-vlavla2/E2-hand-seed4), [`capstone-vlavla2/E2-hand-seed5`](https://huggingface.co/capstone-vlavla2/E2-hand-seed5) |
+| Sec. 4.5 C (common bins) | 1 | [`capstone-vlavla/E1-object-C`](https://huggingface.co/capstone-vlavla/E1-object-C), [`capstone-vlavla/E2-hand-C`](https://huggingface.co/capstone-vlavla/E2-hand-C) |
+| Sec. 4.5 L (approach-extended) | 1 | [`capstone-vlavla2/E1-object-L`](https://huggingface.co/capstone-vlavla2/E1-object-L), [`capstone-vlavla2/E2-hand-L`](https://huggingface.co/capstone-vlavla2/E2-hand-L) |
+| Failure videos (Sec. 4.4) | – | [`capstone-vlavla/vlavla-bench-failures`](https://huggingface.co/datasets/capstone-vlavla/vlavla-bench-failures) |
+
+Each checkpoint folder holds `streaming_params` (LAPA/EasyLM format, load with `params::<path>`).
+Actions are decoded with the Stage B bin edges in `common/simpler.csv`.
 
 ## Acknowledgements and license
 
