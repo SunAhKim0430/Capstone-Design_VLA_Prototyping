@@ -1,6 +1,6 @@
 # Capstone-Design_VLA_Prototyping
 
-서강대학교 캡스톤 디자인 프로젝트입니다. VLA(Vision-Language-Action) 모델을 주제로
+서강대학교 캡스톤디자인 2조 프로젝트입니다. VLA(Vision-Language-Action) 모델을 주제로
 **KSC 2026 연구 두 편**에서 출발해, 그 결과를 **실제 로봇 프로젝트(HERO_VLA_Robot)** 로 확장했습니다.
 
 | 폴더 | 내용 |
