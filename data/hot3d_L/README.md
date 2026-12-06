@@ -50,3 +50,9 @@ JSON의 이미지 경로는 `data/hot3d_L/<clip>/step_XXX.jpg` 이다 (**기존 
 - 보정 이미지 중 기존 클립의 이미지는 기존 보정 결과를 복사했고, 새로 붙은 764장만 새로 보정했다 (같은 방식으로 다시 보정한 이미지와 평균 픽셀 차이 약 0.8~0.9, JPEG 재압축 수준).
 
 담당: 데이터 변환 [ 이름 ]
+
+## 이미지
+
+이미지(images_L.zip)는 HOT3D 원본 이미지를 포함하므로 GitHub에 올리지 않았다.
+- 라벨(JSON)·README: https://huggingface.co/datasets/capstone-vlavla2/hot3d_L
+- 이미지(비공개, 접근 권한 필요): https://huggingface.co/datasets/capstone-vlavla2/hot3d_L_images
