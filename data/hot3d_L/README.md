@@ -1,58 +1,33 @@
-# hot3d_L: 구간 앞쪽 여유를 10칸으로 늘린 H/O 데이터
+﻿# hot3d_L: H/O labels with the front margin of each segment extended to 10 steps
 
-KSC2026 보완 실험용(구간 길이 비교, E1-L / E2-L). 기존 `hot3d_340`과 클립·지시문·규칙은 같고, **조작 구간 앞쪽 여유만 2칸(0.4초)에서 10칸(2초)으로 늘렸다.**
+Data for the KSC2026 supplementary experiment (segment-length comparison, E1-L / E2-L). Clips, instructions and rules are the same as in `hot3d_340`; **only the front margin of each manipulation segment is extended from 2 steps (0.4 s) to 10 steps (2 s).**
 
-> HOT3D 원본 이미지가 포함되어 있으므로 비공개 저장소로 유지하고 데이터셋 라이선스를 따른다.
+> The images contain original HOT3D frames, so they are kept in a private repository and follow the dataset license.
 
-## 구성
+## Contents
 
-| 파일 | 내용 |
+| File | Description |
 |---|---|
-| `hot3d_L/hot3d_O.json` | 물체 중심 라벨(O), 6칸 |
-| `hot3d_L/hot3d_Hnogrip.json` | 손목 중심 라벨(H), 6칸 |
-| `images_L.zip` | 이미지 6,807장 (어안 보정 + 정방향, `images/<clip>/step_XXX.jpg`) |
-| `instructions_340.csv` | 클립별 지시문 (기존 `hot3d_340`과 동일) |
+| `hot3d_L/hot3d_O.json` | Object-centric labels (O), 6-D |
+| `hot3d_L/hot3d_Hnogrip.json` | Wrist-centric labels (H), 6-D |
+| `images_L.zip` | 6,807 images (undistorted + upright), `images/<clip>/step_XXX.jpg` (private HF repo) |
+| `instructions_340.csv` | Per-clip instructions (identical to `hot3d_340`; in the GitHub repo: `data/hot3d_instructions.csv`) |
 
-## 사용법
+## Usage
 
-JSON의 이미지 경로는 `data/hot3d_L/<clip>/step_XXX.jpg` 이다 (**기존 `data/hot3d/`와 분리**).
-`images_L.zip`을 풀어서 `images/` 안의 내용을 `LAPA/data/hot3d_L/`에 둔다. 기존 `hot3d_340`용 이미지와 섞지 않는다.
+The image paths in the JSON files are `data/hot3d_L/<clip>/step_XXX.jpg` (**separate from the existing `data/hot3d/`**).
+Unzip `images_L.zip` and place the contents of `images/` under `LAPA/data/hot3d_L/`. Do not mix them with the `hot3d_340` images.
 
-## 기존 hot3d_340과 달라진 점
+## Differences from hot3d_340
 
 | | hot3d_340 | hot3d_L |
 |---|---|---|
-| 앞쪽 여유 | 2칸 | 10칸 (프레임 0 앞쪽이 없으면 가능한 만큼) |
-| 클립 | 340 | 340 (같은 클립, 제외 10개 동일) |
-| step | 6,043 | **6,807** (+764) |
-| step 수가 늘어난 클립 | - | 128개 (start > 0인 클립). 나머지 212개(62%)는 프레임 0에서 시작해 늘릴 수 없어 동일 |
-| 지시문 | | 같음 (id별로 일치 검증) |
+| Front margin | 2 steps | 10 steps (as many as possible if there are fewer frames before frame 0) |
+| Clips | 340 | 340 (same clips, same 10 excluded clips) |
+| Steps | 6,043 | **6,807** (+764) |
+| Clips with added steps | - | 128 (clips whose segment starts after frame 0). The other 212 clips (62%) start at frame 0 and cannot be extended, so they are identical. |
 
-- 늘어난 step은 모두 **각 클립의 앞쪽**에 붙고, 기존 step의 행동 값은 그대로이다 (전체 클립에서 검증, 이상 0). step 번호는 클립별로 늘어난 만큼 뒤로 밀린다.
-- 기본값(여유 2칸)으로 다시 만들면 기존 결과와 완전히 같음을 확인했다.
+## Where the data is
 
-## 추가된 764 step의 성격 (중요)
-
-| | 위치 변화(mm/0.2초) 중앙 / 평균 | 5mm 초과 비율 |
-|---|---|---|
-| 추가 step, H | 48.7 / 64.2 | 90% |
-| 추가 step, O | 0.1 / 0.2 | 0% |
-| (기존 step, H) | 28.2 / 42.1 | 91% |
-| (기존 step, O) | 32.9 / 51.4 | 90% |
-
-- 구간은 "물체가 움직이기 시작하는 첫 샘플 앞"을 늘리므로, **추가된 step에서 물체(O)는 정의상 정지**해 있다. 따라서 O 라벨에는 접근 정보가 아니라 **행동 값이 0에 가까운 step만** 추가되고, H 라벨에는 손의 접근 동작이 포함된다.
-- 그래서 O의 분위수 이산화 구간이 0 근처에서 더 촘촘해질 수 있고, 구간 길이의 효과와 이산화 변화가 섞인다.
-
-## 학습 시 주의
-
-- `finetune_preprocess.py`가 분위수 구간을 데이터셋마다 다시 계산하므로 hot3d_340과 hot3d_L은 **같은 토큰이 다른 값**을 뜻한다. `--discretize_bins 245` 사용.
-- 행동은 6칸(그리퍼 없음), 형식은 hot3d_340과 같다.
-- 보정 이미지 중 기존 클립의 이미지는 기존 보정 결과를 복사했고, 새로 붙은 764장만 새로 보정했다 (같은 방식으로 다시 보정한 이미지와 평균 픽셀 차이 약 0.8~0.9, JPEG 재압축 수준).
-
-담당: 데이터 변환 [ 이름 ]
-
-## 이미지
-
-이미지(images_L.zip)는 HOT3D 원본 이미지를 포함하므로 GitHub에 올리지 않았다.
-- 라벨(JSON)·README: https://huggingface.co/datasets/capstone-vlavla2/hot3d_L
-- 이미지(비공개, 접근 권한 필요): https://huggingface.co/datasets/capstone-vlavla2/hot3d_L_images
+- Labels and README (public): https://huggingface.co/datasets/capstone-vlavla2/hot3d_L
+- Images (private, access required): https://huggingface.co/datasets/capstone-vlavla2/hot3d_L_images
