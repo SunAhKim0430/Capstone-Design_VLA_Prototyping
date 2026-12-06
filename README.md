@@ -74,14 +74,15 @@ scripts/
 preprocess/
   finetune_preprocess_6d.py   continuous labels (.json) -> quantile bins (.csv) + tokenised training file (.jsonl)
   apply_instructions.py       write per-clip instructions from a CSV into the label .json files
+  sample_clips.py, download_clips.py, export_clips.py, build_actions_v2.py, undistort_images.py, undistort_incremental.py
+                              HOT3D label extraction: clip sampling, download, export, H/O label construction (30 Hz Gaussian smoothing, 5 Hz), image undistortion
 lapa_patch/
   lapa_changes.patch          our change to LAPA (see below)
 scripts/eval/                 SIMPLER evaluation: LAPA/SimplerEnv commit, patches, runner, CSV builder (see scripts/eval/README.md)
-data/                         HOT3D-derived labels and instructions; simpler_episodes.csv = per-episode evaluation results (see data/README.md)
+data/                         HOT3D-derived labels and instructions (hot3d_instructions.csv: 340 clips; hot3d_L/: approach-extended labels, images on HF); simpler_episodes.csv = per-episode evaluation results (see data/README.md)
 ```
 
-To be added by co-authors: HOT3D label extraction code, the 340-clip instruction file and the approach-extended
-(L) labels (C. Lee); SIMPLER evaluation code and per-episode results (T. Song).
+To be added by co-authors: SIMPLER evaluation code and per-episode results (T. Song).
 
 ## Experiment names
 
@@ -114,7 +115,7 @@ The patch updates the `RandomResizedCrop` call in `latent_pretraining/data.py` t
 
 **2. Images.** Download HOT3D-Clips from the [HOT3D website](https://facebookresearch.github.io/hot3d/).
 The label files refer to images as `data/hot3d/<clip>/step_XXX.jpg` (undistorted, upright RGB frames of camera 214-1,
-sampled at 5 Hz); the extraction code will be added with the preprocessing scripts.
+sampled at 5 Hz); the extraction code is in `preprocess/` (`export_clips.py`, `build_actions_v2.py`, `undistort_images.py`). Images for the approach-extended (L) labels (`data/hot3d_L/<clip>/step_XXX.jpg`) are in a private HF repo; labels and details: [`capstone-vlavla2/hot3d_L`](https://huggingface.co/datasets/capstone-vlavla2/hot3d_L).
 
 **3. Train** (example: hand-centric, training seed 1, two GPUs).
 
