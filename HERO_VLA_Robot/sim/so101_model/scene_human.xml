@@ -1,0 +1,49 @@
+<mujoco model="so101_bottles_human">
+  <!-- 로봇 장면(scene_bottles.xml)에 사람 손을 추가한 장면. 인간 시연 영상 생성 전용.
+       로봇은 대기 자세로 가만히 있고(실제로 사람이 시연할 때와 같음), 사람 손이 병을 옮긴다.
+       손은 보이기만 하고 충돌하지 않는다(contype=0). 집은 병은 코드에서 손에 붙여 옮긴다. -->
+  <include file="scene_bottles.xml"/>
+
+  <default>
+    <default class="skin">
+      <geom contype="0" conaffinity="0" rgba="0.87 0.68 0.55 1" density="300"/>
+      <joint damping="0.5" armature="0.001"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <!-- 손 기준점 = 엄지 끝과 네 손가락 끝 사이(쥐는 점). 손 좌표계 x = 손가락이 향하는 방향(사람 → 로봇 쪽). -->
+    <body name="hand" mocap="true" pos="0.35 0 0.15" childclass="skin">
+      <!-- 팔뚝: 작업대 건너편(사람 쪽)에서 들어온다 -->
+      <geom name="forearm" type="capsule" fromto="-0.06 0 0.085  -0.30 0 0.19" size="0.024"/>
+      <geom name="palm" type="box" pos="-0.008 0 0.074" size="0.042 0.036 0.013"/>
+      <!-- 손가락 4개는 병의 로봇 쪽 면, 엄지는 사람 쪽 면을 잡는다.
+           관절 0 = 병을 쥔 자세, 손가락은 음수 / 엄지는 양수일수록 벌어짐 -->
+      <body name="f_index" pos="0.025 0.026 0.062">
+        <joint name="f_index" type="hinge" axis="0 1 0" range="-1.2 0.6"/>
+        <geom type="capsule" fromto="0 0 0  0 0 -0.06" size="0.0085"/>
+        <site name="index_tip" pos="0 0 -0.06" size="0.003"/>
+      </body>
+      <body name="f_middle" pos="0.025 0.009 0.062">
+        <joint name="f_middle" type="hinge" axis="0 1 0" range="-1.2 0.6"/>
+        <geom type="capsule" fromto="0 0 0  0 0 -0.064" size="0.0085"/>
+        <site name="middle_tip" pos="0 0 -0.064" size="0.003"/>
+      </body>
+      <body name="f_ring" pos="0.025 -0.008 0.062">
+        <joint name="f_ring" type="hinge" axis="0 1 0" range="-1.2 0.6"/>
+        <geom type="capsule" fromto="0 0 0  0 0 -0.06" size="0.008"/>
+        <site name="ring_tip" pos="0 0 -0.06" size="0.003"/>
+      </body>
+      <body name="f_pinky" pos="0.022 -0.024 0.062">
+        <joint name="f_pinky" type="hinge" axis="0 1 0" range="-1.2 0.6"/>
+        <geom type="capsule" fromto="0 0 0  0 0 -0.05" size="0.007"/>
+        <site name="pinky_tip" pos="0 0 -0.05" size="0.003"/>
+      </body>
+      <body name="f_thumb" pos="-0.026 0.0 0.058">
+        <joint name="f_thumb" type="hinge" axis="0 1 0" range="-0.6 1.2"/>
+        <geom type="capsule" fromto="0 0 0  0 0 -0.056" size="0.0095"/>
+        <site name="thumb_tip" pos="0 0 -0.056" size="0.003"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <defs>
+    <style>
+      .o{stroke:#2F5D46;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+      .p{fill:#DDF3E5;stroke:#2F5D46;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+      .halo{fill:none;stroke:#2E9E6A;stroke-width:4;stroke-dasharray:11 9;stroke-linecap:round}
+      .servo{fill:#2B3330;stroke:#18201C;stroke-width:3;stroke-linejoin:round}
+      .lbl{fill:#45534D}
+      .horn{fill:#C9D6CF;stroke:#18201C;stroke-width:2.5}
+    </style>
+  </defs>
+
+  <rect width="1000" height="1000" fill="#FFFFFF"/>
+
+  <!-- view cones (drawn first so the robot sits in front) -->
+  <path d="M772 256 L40 760 L650 760 Z" fill="#A6DDB8" opacity="0.38"/>
+  <path d="M352 572 L238 660 L345 660 Z" fill="#C9EB86" opacity="0.8"/>
+
+  <!-- table -->
+  <polygon points="40,690 960,690 992,790 8,790" fill="#E3F2E8" class="o"/>
+  <rect x="8" y="790" width="984" height="38" rx="8" fill="#BFE3CB" class="o"/>
+  <rect x="60" y="828" width="34" height="168" rx="10" fill="#BFE3CB" class="o"/>
+  <rect x="906" y="828" width="34" height="168" rx="10" fill="#BFE3CB" class="o"/>
+
+  <!-- fixed camera (D435i) on a stand behind the robot -->
+  <ellipse cx="886" cy="712" rx="50" ry="13" fill="#4DB884" class="o"/>
+  <rect x="877" y="230" width="18" height="482" rx="9" fill="#BFE3CB" class="o"/>
+  <circle cx="850" cy="200" r="112" class="halo"/>
+  <g transform="translate(-30 28) rotate(-24 880 172)">
+    <rect x="785" y="136" width="190" height="72" rx="26" fill="#6CC58A" class="o"/>
+    <rect x="800" y="151" width="160" height="42" rx="15" fill="#2B3330"/>
+    <circle cx="824" cy="172" r="10" fill="#A6DDB8"/>
+    <circle cx="862" cy="172" r="7" fill="#5E6B66"/>
+    <circle cx="896" cy="172" r="13" fill="#C9EB86" stroke="#18201C" stroke-width="2.5"/>
+    <circle cx="934" cy="172" r="10" fill="#A6DDB8"/>
+  </g>
+
+  <!-- bottles -->
+  <g>
+    <rect x="87" y="650" width="66" height="110" rx="22" fill="#8ED99B" class="o"/>
+    <rect x="105" y="632" width="30" height="21" rx="5" fill="#E3F2E8" class="o"/>
+    <rect x="101" y="614" width="38" height="19" rx="7" fill="#2F5D46"/>
+    <rect x="89" y="684" width="62" height="34" fill="#FFFFFF" opacity="0.75"/>
+
+    <rect x="172" y="650" width="66" height="110" rx="22" fill="#4DB884" class="o"/>
+    <rect x="190" y="632" width="30" height="21" rx="5" fill="#E3F2E8" class="o"/>
+    <rect x="186" y="614" width="38" height="19" rx="7" fill="#2F5D46"/>
+    <rect x="174" y="684" width="62" height="34" fill="#FFFFFF" opacity="0.75"/>
+
+    <rect x="257" y="650" width="66" height="110" rx="22" fill="#C3E57D" class="o"/>
+    <rect x="275" y="632" width="30" height="21" rx="5" fill="#E3F2E8" class="o"/>
+    <rect x="271" y="614" width="38" height="19" rx="7" fill="#2F5D46"/>
+    <rect x="259" y="684" width="62" height="34" fill="#FFFFFF" opacity="0.75"/>
+  </g>
+
+  <!-- tray -->
+  <polygon points="372,724 560,724 543,758 389,758" fill="#3D7A5A" class="o"/>
+  <line x1="385" y1="735" x2="547" y2="735" stroke="#6FB58C" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- ChArUco board lying on the table -->
+  <g transform="translate(600 718) skewX(-32)">
+    <rect x="-5" y="-5" width="100" height="54" rx="3" fill="#FFFFFF" class="o" style="stroke-width:3"/>
+    <g fill="#24493A">
+      <rect x="0" y="0" width="22" height="15"/><rect x="44" y="0" width="22" height="15"/>
+      <rect x="22" y="15" width="22" height="15"/><rect x="66" y="15" width="22" height="15"/>
+      <rect x="0" y="30" width="22" height="15"/><rect x="44" y="30" width="22" height="15"/>
+      <rect x="28" y="4" width="10" height="7"/><rect x="72" y="4" width="10" height="7"/>
+      <rect x="6" y="19" width="10" height="7"/><rect x="50" y="19" width="10" height="7"/>
+      <rect x="28" y="34" width="10" height="7"/><rect x="72" y="34" width="10" height="7"/>
+    </g>
+  </g>
+
+  <!-- ===== SO-101 arm (side view, facing left) ===== -->
+  <!-- foot plate + table clamp -->
+  <rect x="684" y="748" width="150" height="16" rx="5" fill="#6CC58A" class="o"/>
+  <rect x="806" y="764" width="22" height="34" rx="4" fill="#6CC58A" class="o"/>
+  <!-- base housing with shoulder-pan servo lying flat -->
+  <path d="M700 748 L700 696 Q700 684 712 684 L806 684 Q818 684 818 696 L818 748 Z" class="p"/>
+  <rect x="716" y="698" width="86" height="38" rx="5" class="servo"/>
+  <rect x="730" y="707" width="40" height="20" rx="3" class="lbl"/>
+  <!-- rotating shoulder yoke (U bracket) -->
+  <path d="M716 684 L716 640 Q716 628 728 628 L796 628 Q808 628 808 640 L808 684 Z" class="p"/>
+
+  <!-- upper arm: flat printed link -->
+  <path d="M762 640 L690 400" fill="none" stroke="#2F5D46" stroke-width="62" stroke-linecap="round"/>
+  <path d="M762 640 L690 400" fill="none" stroke="#DDF3E5" stroke-width="54" stroke-linecap="round"/>
+  <path d="M748 586 L706 450" fill="none" stroke="#B9E3C7" stroke-width="16" stroke-linecap="round"/>
+  <!-- shoulder-lift servo (side) -->
+  <g transform="rotate(-17 762 640)">
+    <rect x="728" y="612" width="68" height="56" rx="6" class="servo"/>
+    <rect x="740" y="620" width="18" height="40" rx="3" class="lbl"/>
+    <circle cx="776" cy="640" r="14" class="horn"/><circle cx="776" cy="640" r="5" fill="#18201C"/>
+  </g>
+
+  <!-- forearm: printed link -->
+  <path d="M690 400 L312 468" fill="none" stroke="#2F5D46" stroke-width="50" stroke-linecap="round"/>
+  <path d="M690 400 L312 468" fill="none" stroke="#DDF3E5" stroke-width="42" stroke-linecap="round"/>
+  <path d="M640 410 L370 458" fill="none" stroke="#B9E3C7" stroke-width="12" stroke-linecap="round"/>
+  <!-- elbow servo (side) -->
+  <g transform="rotate(-10 690 400)">
+    <rect x="654" y="372" width="72" height="56" rx="6" class="servo"/>
+    <rect x="696" y="380" width="20" height="40" rx="3" class="lbl"/>
+    <circle cx="676" cy="400" r="14" class="horn"/><circle cx="676" cy="400" r="5" fill="#18201C"/>
+  </g>
+
+  <!-- wrist-flex servo -->
+  <rect x="280" y="440" width="62" height="56" rx="6" class="servo"/>
+  <rect x="288" y="448" width="18" height="40" rx="3" class="lbl"/>
+  <circle cx="324" cy="468" r="13" class="horn"/><circle cx="324" cy="468" r="4.5" fill="#18201C"/>
+  <!-- wrist-roll servo (in line, pointing down) -->
+  <rect x="284" y="494" width="54" height="40" rx="6" class="servo"/>
+  <rect x="292" y="502" width="38" height="12" rx="3" class="lbl"/>
+
+  <!-- gripper body with gripper servo -->
+  <path d="M262 534 L352 534 Q360 534 360 542 L360 586 L262 586 Q254 586 254 578 L254 542 Q254 534 262 534 Z" class="p"/>
+  <rect x="290" y="542" width="60" height="38" rx="5" class="servo"/>
+  <rect x="298" y="550" width="22" height="22" rx="3" class="lbl"/>
+  <!-- fixed jaw: long, slightly curved finger -->
+  <path d="M256 584 L276 584 Q282 618 272 652 L258 658 Q248 620 256 584 Z" class="p"/>
+  <!-- moving jaw: claw hinged at the servo horn (open) -->
+  <path d="M322 584 L340 584 Q358 616 360 652 L346 658 Q336 620 322 584 Z" class="p"/>
+  <circle cx="334" cy="588" r="9" class="horn"/><circle cx="334" cy="588" r="3.5" fill="#18201C"/>
+
+  <!-- wrist camera (D405) mounted on the gripper -->
+  <circle cx="380" cy="556" r="44" class="halo" style="stroke:#7FB82E"/>
+  <rect x="360" y="538" width="44" height="34" rx="9" fill="#6CC58A" class="o"/>
+  <rect x="367" y="545" width="30" height="20" rx="5" fill="#2B3330"/>
+  <circle cx="375" cy="555" r="4.5" fill="#C9EB86"/>
+  <circle cx="389" cy="555" r="4.5" fill="#A6DDB8"/>
+</svg>

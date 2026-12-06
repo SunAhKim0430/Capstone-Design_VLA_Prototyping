@@ -1,0 +1,386 @@
+{
+ "model": "지시문 확장 학습 모델 (v2)",
+ "probe": "outputs/sim/instr_probe_aug_v2",
+ "rows": [
+  {
+   "variant": "exact",
+   "desc": "학습 문장 그대로",
+   "text": "put the middle bottle in the box",
+   "n": 60,
+   "success": 0.7833333333333333,
+   "ci": [
+    0.664,
+    0.869
+   ],
+   "wrong_pick": 0.03333333333333333,
+   "by_slot": {
+    "left": 0.7,
+    "middle": 0.85,
+    "right": 0.8
+   },
+   "base_success": 0.9333333333333333,
+   "trained": true
+  },
+  {
+   "variant": "place_into",
+   "desc": "동사 바꿈",
+   "text": "place the middle bottle into the box",
+   "n": 60,
+   "success": 0.8666666666666667,
+   "ci": [
+    0.758,
+    0.931
+   ],
+   "wrong_pick": 0.016666666666666666,
+   "by_slot": {
+    "left": 0.85,
+    "middle": 1.0,
+    "right": 0.75
+   },
+   "base_success": 0.9,
+   "trained": true
+  },
+  {
+   "variant": "pick_and_put",
+   "desc": "문장 길게",
+   "text": "pick up the middle bottle and put it in the box",
+   "n": 60,
+   "success": 0.8166666666666667,
+   "ci": [
+    0.701,
+    0.894
+   ],
+   "wrong_pick": 0.016666666666666666,
+   "by_slot": {
+    "left": 0.9,
+    "middle": 0.8,
+    "right": 0.75
+   },
+   "base_success": 0.05,
+   "trained": true
+  },
+  {
+   "variant": "side_phrase",
+   "desc": "위치 표현 바꿈",
+   "text": "put the bottle in the middle in the box",
+   "n": 60,
+   "success": 0.8333333333333334,
+   "ci": [
+    0.72,
+    0.907
+   ],
+   "wrong_pick": 0.0,
+   "by_slot": {
+    "left": 0.9,
+    "middle": 0.85,
+    "right": 0.75
+   },
+   "base_success": 0.08333333333333333,
+   "trained": true
+  },
+  {
+   "variant": "tray",
+   "desc": "box → tray",
+   "text": "put the middle bottle in the tray",
+   "n": 60,
+   "success": 0.8,
+   "ci": [
+    0.682,
+    0.882
+   ],
+   "wrong_pick": 0.06666666666666667,
+   "by_slot": {
+    "left": 0.85,
+    "middle": 0.75,
+    "right": 0.8
+   },
+   "base_success": 0.5,
+   "trained": false
+  },
+  {
+   "variant": "bring_me",
+   "desc": "요청형",
+   "text": "bring me the middle bottle",
+   "n": 60,
+   "success": 0.9166666666666666,
+   "ci": [
+    0.819,
+    0.964
+   ],
+   "wrong_pick": 0.03333333333333333,
+   "by_slot": {
+    "left": 0.9,
+    "middle": 0.9,
+    "right": 0.95
+   },
+   "base_success": 0.48333333333333334,
+   "trained": true
+  },
+  {
+   "variant": "short",
+   "desc": "짧게",
+   "text": "middle bottle",
+   "n": 60,
+   "success": 0.43333333333333335,
+   "ci": [
+    0.316,
+    0.559
+   ],
+   "wrong_pick": 0.08333333333333333,
+   "by_slot": {
+    "left": 0.55,
+    "middle": 0.5,
+    "right": 0.25
+   },
+   "base_success": 0.23333333333333334,
+   "trained": true
+  },
+  {
+   "variant": "color",
+   "desc": "색으로 지시",
+   "text": "put the red bottle in the box",
+   "n": 60,
+   "success": 0.31666666666666665,
+   "ci": [
+    0.213,
+    0.442
+   ],
+   "wrong_pick": 0.5,
+   "by_slot": {
+    "left": 0.25,
+    "middle": 0.7,
+    "right": 0.0
+   },
+   "base_success": 0.21666666666666667,
+   "trained": false
+  },
+  {
+   "variant": "korean",
+   "desc": "한국어",
+   "text": "가운데 병을 상자에 넣어줘",
+   "n": 60,
+   "success": 0.9166666666666666,
+   "ci": [
+    0.819,
+    0.964
+   ],
+   "wrong_pick": 0.016666666666666666,
+   "by_slot": {
+    "left": 0.95,
+    "middle": 0.85,
+    "right": 0.95
+   },
+   "base_success": 0.0,
+   "trained": true
+  },
+  {
+   "variant": "medicine",
+   "desc": "약 이름으로 지시",
+   "text": "bring me the diabetes medicine",
+   "n": 60,
+   "success": 0.9,
+   "ci": [
+    0.799,
+    0.953
+   ],
+   "wrong_pick": 0.016666666666666666,
+   "by_slot": {
+    "left": 0.85,
+    "middle": 0.9,
+    "right": 0.95
+   },
+   "base_success": 0.2,
+   "trained": true
+  },
+  {
+   "variant": "unseen1",
+   "desc": "처음 보는 문장",
+   "text": "drop the middle bottle into the box",
+   "n": 60,
+   "success": 0.95,
+   "ci": [
+    0.863,
+    0.983
+   ],
+   "wrong_pick": 0.016666666666666666,
+   "by_slot": {
+    "left": 1.0,
+    "middle": 0.9,
+    "right": 0.95
+   },
+   "base_success": 0.6166666666666667,
+   "trained": false
+  },
+  {
+   "variant": "unseen2",
+   "desc": "처음 보는 문장",
+   "text": "could you move the bottle in the middle into the box please",
+   "n": 60,
+   "success": 0.95,
+   "ci": [
+    0.863,
+    0.983
+   ],
+   "wrong_pick": 0.016666666666666666,
+   "by_slot": {
+    "left": 0.95,
+    "middle": 1.0,
+    "right": 0.9
+   },
+   "base_success": 0.016666666666666666,
+   "trained": false
+  },
+  {
+   "variant": "unseen3",
+   "desc": "처음 보는 문장",
+   "text": "the middle bottle goes in the box",
+   "n": 60,
+   "success": 0.6,
+   "ci": [
+    0.474,
+    0.714
+   ],
+   "wrong_pick": 0.06666666666666667,
+   "by_slot": {
+    "left": 0.7,
+    "middle": 0.55,
+    "right": 0.55
+   },
+   "base_success": 0.35,
+   "trained": false
+  },
+  {
+   "variant": "unseen4",
+   "desc": "처음 보는 문장",
+   "text": "middle one",
+   "n": 60,
+   "success": 0.5833333333333334,
+   "ci": [
+    0.457,
+    0.699
+   ],
+   "wrong_pick": 0.18333333333333332,
+   "by_slot": {
+    "left": 0.8,
+    "middle": 0.4,
+    "right": 0.55
+   },
+   "base_success": 0.2,
+   "trained": false
+  },
+  {
+   "variant": "unseen5",
+   "desc": "처음 보는 문장",
+   "text": "가운데 병을 집어서 박스에 놓아줘",
+   "n": 60,
+   "success": 0.6166666666666667,
+   "ci": [
+    0.49,
+    0.729
+   ],
+   "wrong_pick": 0.08333333333333333,
+   "by_slot": {
+    "left": 0.55,
+    "middle": 0.65,
+    "right": 0.65
+   },
+   "base_success": 0.0,
+   "trained": false
+  },
+  {
+   "variant": "unseen6",
+   "desc": "처음 보는 문장",
+   "text": "중간에 있는 거 넣어줄래",
+   "n": 60,
+   "success": 0.8666666666666667,
+   "ci": [
+    0.758,
+    0.931
+   ],
+   "wrong_pick": 0.016666666666666666,
+   "by_slot": {
+    "left": 0.9,
+    "middle": 0.8,
+    "right": 0.9
+   },
+   "base_success": 0.0,
+   "trained": false
+  },
+  {
+   "variant": "unseen7",
+   "desc": "처음 보는 문장",
+   "text": "can I have the metformin please",
+   "n": 60,
+   "success": 0.8,
+   "ci": [
+    0.682,
+    0.882
+   ],
+   "wrong_pick": 0.016666666666666666,
+   "by_slot": {
+    "left": 0.8,
+    "middle": 0.95,
+    "right": 0.65
+   },
+   "base_success": 0.2833333333333333,
+   "trained": false
+  },
+  {
+   "variant": "unseen8",
+   "desc": "처음 보는 문장",
+   "text": "it's time for my diabetes medicine",
+   "n": 60,
+   "success": 0.7333333333333333,
+   "ci": [
+    0.61,
+    0.829
+   ],
+   "wrong_pick": 0.0,
+   "by_slot": {
+    "left": 0.8,
+    "middle": 0.75,
+    "right": 0.65
+   },
+   "base_success": 0.18333333333333332,
+   "trained": false
+  },
+  {
+   "variant": "unseen9",
+   "desc": "처음 보는 문장",
+   "text": "당뇨 약 좀 챙겨줘",
+   "n": 60,
+   "success": 0.8,
+   "ci": [
+    0.682,
+    0.882
+   ],
+   "wrong_pick": 0.0,
+   "by_slot": {
+    "left": 0.85,
+    "middle": 0.85,
+    "right": 0.7
+   },
+   "base_success": 0.03333333333333333,
+   "trained": false
+  },
+  {
+   "variant": "unseen10",
+   "desc": "처음 보는 문장",
+   "text": "당뇨약 먹을 시간이야",
+   "n": 60,
+   "success": 0.6666666666666666,
+   "ci": [
+    0.541,
+    0.773
+   ],
+   "wrong_pick": 0.08333333333333333,
+   "by_slot": {
+    "left": 0.8,
+    "middle": 0.65,
+    "right": 0.55
+   },
+   "base_success": 0.0,
+   "trained": false
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+  "policy": "outputs/sim/f_r500c250g250h1500_150000st_bs64/checkpoints/last/pretrained_model",
+  "n_action_steps": 10,
+  "seed": 31000,
+  "robot": {
+    "left": "media/robot/left.json",
+    "middle": "media/robot/middle.json",
+    "right": "media/robot/right.json"
+  },
+  "human": {
+    "real": [
+      {
+        "file": "media/human/real_left_0.mp4",
+        "slot": "left",
+        "instruction": "put the leftmost bottle in the box",
+        "duration": 7.6,
+        "source": "session_20261124_192319/episode_000002",
+        "used": true,
+        "extract": "media/human/real_left_0.json",
+        "robot": "media/human/real_left_0_robot.mp4"
+      },
+      {
+        "file": "media/human/real_left_1.mp4",
+        "slot": "left",
+        "instruction": "put the leftmost bottle in the box",
+        "duration": 6.7,
+        "source": "session_20261124_192319/episode_000008",
+        "used": true,
+        "extract": "media/human/real_left_1.json",
+        "robot": "media/human/real_left_1_robot.mp4"
+      },
+      {
+        "file": "media/human/real_middle_0.mp4",
+        "slot": "middle",
+        "instruction": "put the middle bottle in the box",
+        "duration": 6.8,
+        "source": "session_20261124_192319/episode_000004",
+        "used": true,
+        "extract": "media/human/real_middle_0.json",
+        "robot": "media/human/real_middle_0_robot.mp4"
+      },
+      {
+        "file": "media/human/real_middle_1.mp4",
+        "slot": "middle",
+        "instruction": "put the middle bottle in the box",
+        "duration": 7.9,
+        "source": "session_20261124_192319/episode_000007",
+        "used": true,
+        "extract": "media/human/real_middle_1.json",
+        "robot": "media/human/real_middle_1_robot.mp4"
+      },
+      {
+        "file": "media/human/real_right_0.mp4",
+        "slot": "right",
+        "instruction": "put the rightmost bottle in the box",
+        "duration": 8.6,
+        "source": "session_20261124_192319/episode_000000",
+        "used": true,
+        "extract": "media/human/real_right_0.json",
+        "robot": "media/human/real_right_0_robot.mp4"
+      },
+      {
+        "file": "media/human/real_right_1.mp4",
+        "slot": "right",
+        "instruction": "put the rightmost bottle in the box",
+        "duration": 6.5,
+        "source": "session_20261124_192319/episode_000003",
+        "used": true,
+        "extract": "media/human/real_right_1.json",
+        "robot": "media/human/real_right_1_robot.mp4"
+      },
+      {
+        "file": "media/human/real_middle_2.mp4",
+        "slot": "middle",
+        "instruction": "put the middle bottle in the box",
+        "duration": 8.3,
+        "source": "session_20261124_192319/episode_000001",
+        "used": false,
+        "extract": "media/human/real_middle_2.json",
+        "robot": "media/human/real_middle_2_robot.mp4"
+      }
+    ],
+    "sim": [
+      {
+        "file": "media/human/sim_hand_0.mp4",
+        "source": "data/local/sim_pos_h500_previews/ep000.mp4"
+      },
+      {
+        "file": "media/human/sim_hand_1.mp4",
+        "source": "data/local/sim_pos_h500_previews/ep001.mp4"
+      },
+      {
+        "file": "media/human/sim_hand_2.mp4",
+        "source": "data/local/sim_pos_h500_previews/ep002.mp4"
+      }
+    ]
+  }
+}

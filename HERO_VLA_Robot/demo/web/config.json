@@ -1,0 +1,48 @@
+{
+  "medicines": {
+    "left": {
+      "name": "혈압약",
+      "detail": "암로디핀 5mg",
+      "schedule": "아침 식후",
+      "aliases": [
+        "혈압",
+        "암로디핀",
+        "blood pressure",
+        "hypertension",
+        "amlodipine"
+      ]
+    },
+    "middle": {
+      "name": "당뇨약",
+      "detail": "메트포르민 500mg",
+      "schedule": "아침·저녁 식후",
+      "aliases": [
+        "당뇨",
+        "메트포르민",
+        "diabetes",
+        "metformin"
+      ]
+    },
+    "right": {
+      "name": "해열진통제",
+      "detail": "아세트아미노펜 500mg",
+      "schedule": "필요 시",
+      "aliases": [
+        "해열",
+        "진통",
+        "아세트아미노펜",
+        "타이레놀",
+        "painkiller",
+        "pain killer",
+        "fever",
+        "acetaminophen",
+        "tylenol"
+      ]
+    }
+  },
+  "slot_label": {
+    "left": "왼쪽",
+    "middle": "가운데",
+    "right": "오른쪽"
+  }
+}
