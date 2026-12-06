@@ -1,0 +1,38 @@
+{
+ "frozen": {
+  "params_lora": 0,
+  "params_action_generator": 155182343,
+  "peak_allocated_gib": 10.51,
+  "peak_smi_gib": 12.31
+ },
+ "first7": {
+  "params_lora": 1605632,
+  "params_action_generator": 155182343,
+  "peak_allocated_gib": 14.7,
+  "peak_smi_gib": 16.52
+ },
+ "middle7": {
+  "params_lora": 1605632,
+  "params_action_generator": 155182343,
+  "peak_allocated_gib": 13.35,
+  "peak_smi_gib": 15.17
+ },
+ "last7": {
+  "params_lora": 1605632,
+  "params_action_generator": 155182343,
+  "peak_allocated_gib": 11.85,
+  "peak_smi_gib": 13.68
+ },
+ "all_r2": {
+  "params_lora": 802816,
+  "params_action_generator": 155182343,
+  "peak_allocated_gib": 15.59,
+  "peak_smi_gib": 17.42
+ },
+ "all_r16": {
+  "params_lora": 6422528,
+  "params_action_generator": 155182343,
+  "peak_allocated_gib": 15.67,
+  "peak_smi_gib": 17.52
+ }
+}
